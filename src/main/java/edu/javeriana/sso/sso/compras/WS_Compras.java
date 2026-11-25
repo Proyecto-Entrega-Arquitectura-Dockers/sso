@@ -48,6 +48,6 @@ public class WS_Compras {
     public Map<String, Object> iniciar(HttpServletRequest req, @PathVariable String numero) {
         Compra c = orquestador.iniciar(numero, Usuario.de(req).cedula());
         return Map.of("compra", CompraDto.de(c),
-                "mensaje", "Estamos validando su compra. Le llegará un mensaje al celular cuando pueda continuar.");
+                "mensaje", "Estamos validando su compra. Le llegará un correo electrónico cuando pueda continuar.");
     }
 }

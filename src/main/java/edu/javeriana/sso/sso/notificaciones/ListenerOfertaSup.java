@@ -17,7 +17,7 @@ public class ListenerOfertaSup {
     @RabbitListener(queues = Colas.OFERTA_SUPERADA)
     public void recibir(String cuerpo) {
         OfertaSuperada ev = ListenerNotificaciones.leer(cuerpo, OfertaSuperada.class);
-        srv.enviar(new Notificacion(ev.cedulaSuperado(), "SMS", "Oferta superada",
+        srv.enviar(new Notificacion(ev.cedulaSuperado(), "CORREO", "Oferta superada",
                 "Su oferta por " + ev.bienNombre() + " fue superada. Nuevo valor: $" + ev.nuevoValor().toPlainString()
                         + ". Ingrese a SSO si desea ofertar de nuevo."));
     }

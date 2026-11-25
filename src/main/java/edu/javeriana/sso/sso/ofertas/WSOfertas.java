@@ -23,7 +23,7 @@ public class WSOfertas {
     public record DatosOferta(Long subastaId, BigDecimal valor) {}
     public record DatosSuscripcion(String categoria) {}
 
-    static final String MENSAJE = "Su oferta fue recibida. Le llegará un mensaje al celular cuando ya sea posible continuar la compra.";
+    static final String MENSAJE = "Su oferta fue recibida. Le llegará un correo electrónico cuando ya sea posible continuar la compra.";
 
     private final SrvOfertas ofertas;
     private final SrvCarrito carrito;

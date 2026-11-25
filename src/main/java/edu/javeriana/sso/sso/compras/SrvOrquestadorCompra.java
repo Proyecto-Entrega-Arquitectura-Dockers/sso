@@ -117,7 +117,7 @@ public class SrvOrquestadorCompra {
                 }
                 case "RECHAZADO" -> {
                     if (repo.transicion(numero, Compra.VALIDANDO_OFAC, Compra.OFAC_RECHAZADA, Instant.now()) == 1) {
-                        notificaciones.sms(c.getCedula(), "Compra " + numero,
+                        notificaciones.correo(c.getCedula(), "Compra " + numero,
                                 "No fue posible continuar con la compra " + numero + " (validación legal no aprobada).");
                     }
                 }
@@ -146,7 +146,7 @@ public class SrvOrquestadorCompra {
         String url = urlPagoPublica + (urlPagoPublica.contains("?") ? "&" : "?") + "compra=" + numero;
         repo.guardarUrlPago(numero, url);
         if (repo.transicion(numero, Compra.OFAC_APROBADA, Compra.ESPERANDO_PAGO, Instant.now()) == 1) {
-            notificaciones.sms(c.getCedula(), "Compra " + numero,
+            notificaciones.correo(c.getCedula(), "Compra " + numero,
                     "Ya puede continuar su compra " + numero + " (" + c.getBienNombre() + "). Valor a pagar: $"
                             + c.getValorTotal().toPlainString() + " (oferta + impuestos). Pague en: " + url);
         }
@@ -226,7 +226,7 @@ public class SrvOrquestadorCompra {
         boolean pagada = c.getValorPagado() != null;
         if (ofac && pagada && c.isSinConfirmado() && c.isSenConfirmado()) {
             if (repo.terminarSiCompleta(numero, Instant.now()) == 1) {
-                notificaciones.sms(c.getCedula(), "Compra " + numero,
+                notificaciones.correo(c.getCedula(), "Compra " + numero,
                         "Su compra " + numero + " (" + c.getBienNombre() + ") fue realizada. Su envío quedó programado.");
                 log.info("Compra {} TERMINADA", numero);
             }
