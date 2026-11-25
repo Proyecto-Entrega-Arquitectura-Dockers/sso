@@ -10,5 +10,5 @@ public final class Colas {
     public static final String OFERTA_SUPERADA = "RabbitMQ_OfertaSup";
     public static final String SUSCRIPTOR_SUBASTA = "RabbitMQ_Suscriptor-Subasta";
     public static final String EVENTOS_SUBASTAS = "RabbitMQ_EventosSubastas";
-    public static final String NOTIFICAR_SUSCRIPTOR = "RabbitMQ_NotificarSuscirptor";
+    public static final String NOTIFICAR_SUSCRIPTOR = "RabbitMQ_NotificarSuscriptor";
 }
